@@ -1,0 +1,112 @@
+# =============================================================================
+# Factoring Automation — arquivos que NÃO devem ser versionados
+# Versionar: src/, tests/, migrations/, scripts/, docs/, pyproject.toml, uv.lock,
+# .python-version, alembic.ini, .env.example, README.md, data/README.md, data/.gitkeep
+# =============================================================================
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# --- Ambiente virtual (uv) ---------------------------------------------------
+# uv.lock e .python-version DEVEM ser versionados (builds reproduzíveis).
+.venv/
+venv/
+env/
+.uv-cache/
+
+# --- Qualidade, testes e cobertura -------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.hypothesis/
+.tox/
+.nox/
+junit*.xml
+.benchmarks/
+
+# --- Segredos e configuração por ambiente ------------------------------------
+# Credenciais do banco e da Senior (SENIOR_PASSWORD etc.) ficam somente no .env.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials*.json
+
+# --- Bancos de dados locais --------------------------------------------------
+# SQLite usado em desenvolvimento offline/validação de migrations.
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sql.gz
+*.dump
+*.backup
+
+# --- Dados financeiros e de execução -----------------------------------------
+# Títulos importados, relatórios e remessas contêm dados de clientes (CNPJ,
+# valores): nunca versionar. Os testes geram seus arquivos em diretórios temporários.
+data/*
+!data/README.md
+!data/.gitkeep
+/logs/
+*.log
+/reports/
+/exports/
+/imports/
+/*.csv
+/*.xlsx
+/*.xls
+/*.xlsm
+# Arquivos temporários/bloqueio do Excel e LibreOffice
+~$*
+.~lock.*#
+
+# --- Ferramentas de IA / assistentes -----------------------------------------
+# Configurações locais (permissões pessoais); .claude/settings.json pode ser compartilhado.
+.claude/settings.local.json
+.claude/worktrees/
+
+# --- IDEs e editores ---------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.history/
+
+# --- Sistema operacional -----------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
