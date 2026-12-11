@@ -131,8 +131,8 @@ Credenciais ficam somente no `.env`, que não é versionado, e nunca aparecem no
 | `LOG_TO_FILE`           | `true`                 | Habilita o arquivo de log rotativo              |
 | `LOG_FILE_MAX_BYTES`    | `5242880`              | Tamanho máximo de cada arquivo de log           |
 | `LOG_FILE_BACKUP_COUNT` | `5`                    | Quantidade de arquivos rotacionados mantidos    |
-| `DB_USER`               | `factoring`            | Usuário do PostgreSQL                           |
-| `DB_PASSWORD`           | `factoring`            | Senha (nunca aparece em logs)                   |
+| `DB_USER`               | `—`                    | Usuário do PostgreSQL                           |
+| `DB_PASSWORD`           | `—`                    | Senha (nunca aparece em logs)                   |
 | `DB_HOST`               | `localhost`            | Servidor do PostgreSQL                          |
 | `DB_PORT`               | `5432`                 | Porta (1–65535)                                 |
 | `DATABASE`              | `factoring_automation` | Nome do banco                                   |
